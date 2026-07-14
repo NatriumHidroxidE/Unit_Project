@@ -1,11 +1,46 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemical Engineering Unit Quest</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>Chemical Engineering Unit Quest</h1>
-<p>โจทย์: คำนวณ Volumetric Flux จากข้อมูลด้านล่าง</p>
-<div class="card">Mass = <b>12 kg</b></div>
-<div class="card">Density = <b>0.997 kg/L</b></div>
-<div class="card">Area = <b>8 m²</b></div>
-<div class="card">Time = <b>20 min</b></div>
-<h2>Step 1</h2>
-<button onclick="show()">ใช้ Density เพื่อหา Volume</button>
-<div id="out"></div>
-<script src="script.js"></script></body></html>
+<!DOCTYPE html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Adventure v2</title>
+<style>
+body{font-family:Arial;background:#eef3f8;margin:0;padding:20px}
+.board{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:#fff;border-radius:10px;padding:15px;width:170px;box-shadow:0 2px 6px #aaa}
+.drop{margin-top:20px;border:2px dashed #4a90e2;padding:20px;background:#fff;border-radius:10px;min-height:100px}
+button{padding:10px 16px;margin-top:10px}
+.good{color:green;font-weight:bold}
+</style></head>
+<body>
+<h1>Mission 1 : Create Volume</h1>
+<p><b>Goal:</b> สร้าง <b>Volume (m³)</b> จากข้อมูลที่มี</p>
+
+<div class='board'>
+<div class='card'>📦 Mass<br><b>12 kg</b></div>
+<div class='card'>💧 Density<br><b>0.997 kg/L</b></div>
+<div class='card'>📐 Area<br><b>8 m²</b></div>
+<div class='card'>⏱ Time<br><b>20 min</b></div>
+</div>
+
+<div class='drop' id='log'>
+<b>Inventory</b><br>
+kg | kg/L | m² | min
+</div>
+
+<button onclick='play()'>ใช้ Density เพื่อสร้าง Volume</button>
+
+<script>
+function play(){
+document.getElementById('log').innerHTML=
+`<b class='good'>Mission Complete ✓</b><br><br>
+12 kg × (1 L / 0.997 kg)<br>
+↓<br>
+kg ตัดกับ kg ✅<br><br>
+เหลือ 12.04 L<br><br>
+12.04 L × (1 m³/1000 L)<br>
+↓<br>
+L ตัดกับ L ✅<br><br>
+Inventory ใหม่:<br>
+m³ | m² | min<br><br>
+เป้าหมายต่อไป: สร้าง Flux = m³/(m²·s)`;
+}
+</script>
+</body></html>
